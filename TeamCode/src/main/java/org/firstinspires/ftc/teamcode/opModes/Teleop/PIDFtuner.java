@@ -247,13 +247,20 @@ public class PIDFtuner extends OpMode {
          * inside the hopper.
          */
         double velocity = launcher.launcher.getVelocity();
-        if (gamepad1.right_bumper  && velocity > test_min_velocity  && velocity <= test_max_velocity ) {
-            launcher.windmillServo.setPower(1);
-            intakePower += 0.5;
-            telemetry.addData("Target","%.4f",test_target_velocity);
-            telemetry.addData("Velocity ","%.4f",velocity);
-            telemetry.addData("P,F (current)", "%.04f, %.04f",
-                    pidf.p, pidf.f);
+        if (gamepad1.right_bumper){
+            if (velocity > test_min_velocity  && velocity <= test_max_velocity ) {
+                launcher.windmillServo.setPower(1);
+                intakePower += 0.5;
+                telemetry.addData(" Shooting Target","%.4f",test_target_velocity);
+                telemetry.addData("Shooting Velocity ","%.4f",velocity);
+                telemetry.addData("P,F (current)", "%.04f, %.04f",
+                        pidf.p, pidf.f);
+            } else {
+                telemetry.addData(" Waiting  Target","%.4f",test_target_velocity);
+                telemetry.addData("Waiting Velocity ","%.4f",velocity);
+                telemetry.addData("P,F (current)", "%.04f, %.04f",
+                        pidf.p, pidf.f);
+            }
 
         } else {
             launcher.windmillServo.setPower(0);
