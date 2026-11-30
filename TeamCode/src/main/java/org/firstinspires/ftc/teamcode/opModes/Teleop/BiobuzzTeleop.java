@@ -190,7 +190,7 @@ public class BiobuzzTeleop extends OpMode {
          * Otherwise, we start spinning the launcher down.
          */
         if (gamepad1.right_bumper) {
-            launcher.launcher.setVelocity(launcher.LAUNCHER_TARGET_VELOCITY);
+            launcher.launcher.setVelocity(launcher.launcher_target_velocity);
         } else {
             launcher.launcher.setVelocity(0);
         }
