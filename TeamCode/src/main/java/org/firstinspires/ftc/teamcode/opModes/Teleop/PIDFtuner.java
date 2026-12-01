@@ -52,8 +52,8 @@ public class PIDFtuner extends OpMode {
     double[] stepSizes= {10.0,1.0,0.1,0.01};
     int stepIndex = 1;
 
-    double test_low_velocity = 900;
-    double test_target_velocity = 1250;
+    double test_low_velocity = 1000;
+    double test_target_velocity = 1305;
     double test_velocity = test_target_velocity;
 
     /*
