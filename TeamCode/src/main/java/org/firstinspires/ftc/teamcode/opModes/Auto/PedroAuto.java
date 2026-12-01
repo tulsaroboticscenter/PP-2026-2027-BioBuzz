@@ -222,7 +222,7 @@ public class PedroAuto extends OpMode {
             }
         }
         launcher.windmillServo.setPower(0);
-        launcher.launcher.setVelocity(0);
+        //launcher.launcher.setVelocity(0);
 
 
     }
