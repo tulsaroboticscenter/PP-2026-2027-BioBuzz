@@ -11,12 +11,12 @@ public class Launcher {
     public DcMotorEx launcher = null;
     public CRServo windmillServo = null;
 
-    public final int LAUNCHER_TARGET_VELOCITY = 1305; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1285; //2571 RPM
+    public final int LAUNCHER_TARGET_VELOCITY = 1260; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1240; //2571 RPM
 
-    public int launcher_target_velocity = 1305; //2678 RPM
-    public int launcher_min_velocity = 1285; //2571 RPM
-    public int launcher_max_velocity = 1325; //2571 RPM
+    public int launcher_target_velocity = 1260; //2678 RPM
+    public int launcher_min_velocity = 1240; //2571 RPM
+    public int launcher_max_velocity = 1300; //2571 RPM
 
     public void init(HardwareMap hwMap) {
         launcher = hwMap.get(DcMotorEx.class, "launcher");

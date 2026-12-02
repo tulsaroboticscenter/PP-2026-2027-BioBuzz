@@ -204,7 +204,7 @@ public class BiobuzzTeleop extends OpMode {
          */
         double velocity = launcher.launcher.getVelocity();
         if (gamepad1.right_bumper) {
-            if (velocity > launcher.launcher_min_velocity && velocity <= launcher.launcher_max_velocity) {
+            if (velocity >= launcher.launcher_min_velocity && velocity <= launcher.launcher_max_velocity) {
                 launcher.windmillServo.setPower(1);
                 intakePower += 0.5;
                 telemetry.addData("Shooting Target ",launcher.launcher_target_velocity);
