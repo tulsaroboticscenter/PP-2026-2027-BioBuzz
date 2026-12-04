@@ -24,6 +24,7 @@ package org.firstinspires.ftc.teamcode.opModes.Teleop;
 
 
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -38,7 +39,7 @@ import org.firstinspires.ftc.teamcode.Hardware.PinPoint;
  */
 
 @TeleOp(name = "Always On Teleop", group = "Teleop")
-//@Disabled
+@Disabled
 public class AlwaysOn extends OpMode {
 
     // Declare OpMode members.

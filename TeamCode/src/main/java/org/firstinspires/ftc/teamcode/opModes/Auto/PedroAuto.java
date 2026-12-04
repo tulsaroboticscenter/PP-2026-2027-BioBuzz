@@ -215,7 +215,7 @@ public class PedroAuto extends OpMode {
         launcherTime.reset();
         while (launcherTime.seconds() < launchDelay) {
             double velocity = launcher.launcher.getVelocity();
-            if (velocity > launcher.launcher_min_velocity && velocity <= launcher.launcher_max_velocity) {
+            if (velocity >= launcher.launcher_target_velocity) {
                 launcher.windmillServo.setPower(1);
                 //  intakePower += 0.5;
                 //   telemetry.addData("launcher ", launcher.getVelocity());
