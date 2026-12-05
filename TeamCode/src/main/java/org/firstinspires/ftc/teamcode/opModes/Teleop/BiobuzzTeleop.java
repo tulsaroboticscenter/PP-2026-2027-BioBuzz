@@ -122,12 +122,14 @@ public class BiobuzzTeleop extends OpMode {
             launcher.launcher_min_velocity = launcher.launcher_min_velocity + 5;
             launcher.launcher_max_velocity = launcher.launcher_max_velocity + 5;
             launcher.launcher_target_velocity= launcher.launcher_target_velocity + 5;
+            telemetry.addData("current velocity",launcher.launcher_target_velocity);
         }
 
         if (gamepad1.dpadDownWasPressed()) {
             launcher.launcher_min_velocity = launcher.launcher_min_velocity - 5;
             launcher.launcher_max_velocity = launcher.launcher_max_velocity - 5;
             launcher.launcher_target_velocity = launcher.launcher_target_velocity - 5;
+            telemetry.addData("current velocity",launcher.launcher_target_velocity);
         }
 
         pinpoint.pinPoint.update();
