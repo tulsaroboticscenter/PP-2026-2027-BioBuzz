@@ -214,6 +214,9 @@ public class BiobuzzTeleop extends OpMode {
             } else {
                 telemetry.addData("Waiting Target ",launcher.launcher_target_velocity);
                 telemetry.addData("Waiting Velocity ", velocity);
+                if (gamepad1.left_bumper) {
+                    launcher.windmillServo.setPower(1);
+                }
             }
 
         } else {
