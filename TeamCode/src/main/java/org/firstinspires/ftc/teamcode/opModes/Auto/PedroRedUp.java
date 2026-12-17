@@ -16,22 +16,40 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Autonomous(name = "Pedro Red Up", group = "Auto",preselectTeleOp = "BioBuzz Teleop")
-@Disabled
+//@Disabled
 
 public class PedroRedUp extends OpMode {
     private Follower follower;
-    private final PoseFactory pf = PoseFactory.degrees();
+    private final PoseFactory poseFactory = PoseFactory.degrees();
     private Intake intake = new Intake();
     private Launcher launcher = new Launcher();
 
 
     // our poses
-    private final Pose startPose = pf.of(55.4396, 8.1868, 270);
-    private final Pose park = pf.of(10.0475, 100.6324, 180);
-    private final Pose parkCtl = pf.of(13.4028, 32.2695, 0);
+    private final Pose startPose = poseFactory.of(50.2808, 8.1868, 270);
+    private final Pose path1 = poseFactory.of(16.75, 82.75, 0);
+    private final Pose path1Control1 = poseFactory.of(13.4028, 32.2695, 0);
+    private final Pose point2Start = poseFactory.of(16.75, 82.75, 0);
+    private final Pose point2 = poseFactory.of(4.75, 82.75, 0);
+    private final Pose point3Start = poseFactory.of(4.75, 82.75, 0);
+    private final Pose point3 = poseFactory.of(4.75, 100.75, 0);
+    private final Pose point4Start = poseFactory.of(4.75, 100.75, 0);
+    private final Pose point4 = poseFactory.of(10.75, 100.75, 0);
 
     public Path path1() {
-        return Paths.curve(startPose, parkCtl, park).linear(startPose, park);
+        return Paths.curve(startPose, path1Control1, path1).linear(startPose, path1);
+    }
+
+    public Path path2() {
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
+    }
+
+    public Path path3() {
+        return Paths.line(point3Start, point3).linear(point3Start, point3);
+    }
+
+    public Path path4() {
+        return Paths.line(point4Start, point4).linear(point4Start, point4);
     }
 
     private double launchDelay = 5; // time allowed for launch
@@ -78,6 +96,18 @@ public class PedroRedUp extends OpMode {
                 while (follower.following()) {
                     follower.update();
                 }
+                follower.follow(path2());
+                while (follower.following()) {
+                    follower.update();
+                }
+                follower.follow(path3());
+                while (follower.following()) {
+                    follower.update();
+                }
+                follower.follow(path4());
+                while (follower.following()) {
+                    follower.update();
+                }
                 break;
             case FINISHED:
                 telemetry.addLine("path finished");
@@ -93,7 +123,7 @@ public class PedroRedUp extends OpMode {
         launcherTime.reset();
         while (launcherTime.seconds() < launchDelay) {
 
-            if (launcher.launcher.getVelocity() > launcher.LAUNCHER_MIN_VELOCITY) {
+            if (launcher.launcher.getVelocity() >= launcher.LAUNCHER_TARGET_VELOCITY) {
                 launcher.windmillServo.setPower(1);
                 //  intakePower += 0.5;
                 //   telemetry.addData("launcher ", launcher.getVelocity());
