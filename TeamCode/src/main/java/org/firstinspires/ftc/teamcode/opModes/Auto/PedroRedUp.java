@@ -108,6 +108,7 @@ public class PedroRedUp extends OpMode {
                 while (follower.following()) {
                     follower.update();
                 }
+                pathState=PATHSTATE.FINISHED;
                 break;
             case FINISHED:
                 telemetry.addLine("path finished");
