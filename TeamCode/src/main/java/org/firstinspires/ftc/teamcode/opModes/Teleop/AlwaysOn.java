@@ -242,6 +242,9 @@ public class AlwaysOn extends OpMode {
      */
     @Override
     public void stop() {
+        // turn off launcher
+        launcher.launcher.setVelocity(0);
+
     }
 
 }
