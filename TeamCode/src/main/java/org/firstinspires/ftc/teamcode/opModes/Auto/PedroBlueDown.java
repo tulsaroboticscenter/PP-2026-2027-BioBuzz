@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.Hardware.Intake;
 import org.firstinspires.ftc.teamcode.Hardware.Launcher;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Pedro Red Up", group = "Auto",preselectTeleOp = "BioBuzz Teleop")
+@Autonomous(name = "Pedro Blue Down", group = "Auto",preselectTeleOp = "BioBuzz Teleop")
 //@Disabled
 
 public class PedroBlueDown extends OpMode {
