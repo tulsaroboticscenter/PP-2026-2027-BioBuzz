@@ -24,7 +24,6 @@ package org.firstinspires.ftc.teamcode.opModes.Teleop;
 
 
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -38,8 +37,8 @@ import org.firstinspires.ftc.teamcode.Hardware.PinPoint;
  *
  */
 
-@TeleOp(name = "Always On Teleop", group = "Teleop")
-@Disabled
+@TeleOp(name = "BioBuzz Always On", group = "Teleop")
+//@Disabled
 public class AlwaysOn extends OpMode {
 
     // Declare OpMode members.
@@ -96,6 +95,7 @@ public class AlwaysOn extends OpMode {
      */
     @Override
     public void start() {
+        // turn on launcher
         launcher.launcher.setVelocity(launcher.launcher_target_velocity);
     }
 
@@ -116,20 +116,24 @@ public class AlwaysOn extends OpMode {
         if (gamepad1.xWasPressed()){
             fieldCentric = !fieldCentric;
         }
+
         if (gamepad1.dpadUpWasPressed()) {
-            launcher.launcher_min_velocity = launcher.launcher_min_velocity + 5;
-            launcher.launcher_max_velocity = launcher.launcher_max_velocity + 5;
+//            launcher.launcher_min_velocity = launcher.launcher_min_velocity + 5;
+//            launcher.launcher_max_velocity = launcher.launcher_max_velocity + 5;
             launcher.launcher_target_velocity= launcher.launcher_target_velocity + 5;
+            launcher.launcher.setVelocity(launcher.launcher_target_velocity);
+            telemetry.addData("current velocity",launcher.launcher_target_velocity);
         }
 
         if (gamepad1.dpadDownWasPressed()) {
-            launcher.launcher_min_velocity = launcher.launcher_min_velocity - 5;
-            launcher.launcher_max_velocity = launcher.launcher_max_velocity - 5;
+//            launcher.launcher_min_velocity = launcher.launcher_min_velocity - 5;
+//            launcher.launcher_max_velocity = launcher.launcher_max_velocity - 5;
             launcher.launcher_target_velocity = launcher.launcher_target_velocity - 5;
+            launcher.launcher.setVelocity(launcher.launcher_target_velocity);
+            telemetry.addData("current velocity",launcher.launcher_target_velocity);
         }
 
         pinpoint.pinPoint.update();
-
         if (fieldCentric){
             // field centric
 //            curPosRadians = imu.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
@@ -190,6 +194,14 @@ public class AlwaysOn extends OpMode {
          */
 
         /*
+        if (gamepad1.right_bumper) {
+            launcher.launcher.setVelocity(launcher.launcher_target_velocity);
+        } else {
+            launcher.launcher.setVelocity(0);
+        }
+        */
+
+        /*
          * Here we ask if the driver is currently pressing the right bumper, AND the launcher is
          * spinning fast enough to make a successful shot. If it is, then we will turn on the
          * windmill servo to start feeding the elements into the launcher motor. We also
@@ -197,8 +209,15 @@ public class AlwaysOn extends OpMode {
          * inside the hopper.
          */
         double velocity = launcher.launcher.getVelocity();
+        launcher.gatePosition = launcher.gateServo.getPosition();
+
         if (gamepad1.right_bumper) {
-            if (velocity > launcher.launcher_min_velocity && velocity <= launcher.launcher_max_velocity) {
+
+            if (velocity >= launcher.launcher_target_velocity) {
+                // open gate
+                if (launcher.gatePosition == launcher.GATE_CLOSED) {
+                    launcher.gateServo.setPosition(launcher.GATE_OPEN);
+                }
                 launcher.windmillServo.setPower(1);
                 intakePower += 0.5;
                 telemetry.addData("Shooting Target ",launcher.launcher_target_velocity);
@@ -206,9 +225,14 @@ public class AlwaysOn extends OpMode {
             } else {
                 telemetry.addData("Waiting Target ",launcher.launcher_target_velocity);
                 telemetry.addData("Waiting Velocity ", velocity);
+                if (gamepad1.left_bumper) {
+                    launcher.gateServo.setPosition(launcher.GATE_OPEN);
+                    launcher.windmillServo.setPower(1);
+                }
             }
 
         } else {
+            launcher.gateServo.setPosition(launcher.GATE_CLOSED);
             launcher.windmillServo.setPower(0);
         }
     }
@@ -218,11 +242,6 @@ public class AlwaysOn extends OpMode {
      */
     @Override
     public void stop() {
-        launcher.launcher.setVelocity(0);
-
     }
-
-
-
 
 }
