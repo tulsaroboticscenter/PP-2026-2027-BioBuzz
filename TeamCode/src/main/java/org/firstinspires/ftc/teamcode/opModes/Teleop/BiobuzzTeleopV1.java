@@ -172,7 +172,7 @@ public class BiobuzzTeleopV1 extends OpMode {
          * add some power to the intake power. This can sometimes help dislodge stuck elements from
          * inside the hopper.
          */
-        if (gamepad1.right_bumper && launcher.launcher.getVelocity() > launcher.LAUNCHER_MIN_VELOCITY) {
+        if (gamepad1.right_bumper && launcher.launcher.getVelocity() > launcher.LAUNCHER_TARGET_VELOCITY) {
             launcher.windmillServo.setPower(1);
             intakePower += 0.5;
         } else {

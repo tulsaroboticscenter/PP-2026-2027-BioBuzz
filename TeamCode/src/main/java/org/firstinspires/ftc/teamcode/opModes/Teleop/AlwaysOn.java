@@ -108,13 +108,16 @@ public class AlwaysOn extends OpMode {
 
         //  if button A, reset IMU heading
         if (gamepad1.aWasPressed()) {
-            pinpoint.pinPoint.resetPosAndIMU();
+          // pinpoint.pinPoint.resetPosAndIMU();
+           launcher.gateServo.setPosition(launcher.GATE_CLOSED);
+
         }
 
 
         // if button X, toggle field centric
         if (gamepad1.xWasPressed()){
-            fieldCentric = !fieldCentric;
+     //       fieldCentric = !fieldCentric;
+            launcher.gateServo.setPosition(launcher.GATE_OPEN);
         }
 
         if (gamepad1.dpadUpWasPressed()) {
@@ -159,7 +162,7 @@ public class AlwaysOn extends OpMode {
          */
         intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
 
-        launch();
+        //launch();
 
         /*
          * Here we set our intake motor and servos to their intake power. The order of operations
