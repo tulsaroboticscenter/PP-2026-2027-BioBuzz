@@ -162,7 +162,7 @@ public class AlwaysOn extends OpMode {
          */
         intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
 
-        //launch();
+        launch();
 
         /*
          * Here we set our intake motor and servos to their intake power. The order of operations
