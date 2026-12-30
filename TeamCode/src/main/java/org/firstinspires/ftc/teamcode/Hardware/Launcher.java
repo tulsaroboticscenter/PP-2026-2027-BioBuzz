@@ -20,9 +20,8 @@ public class Launcher {
 //    public int launcher_min_velocity = 1240; //2571 RPM
 //    public int launcher_max_velocity = 1300; //2571 RPM
 
-    public final double GATE_CLOSED = 0.0;
-    public final double GATE_OPEN = 0.25;
-    public double gatePosition = 0.0;
+    public final double GATE_CLOSED = 0.25;
+    public final double GATE_OPEN = 0.0;
 
     public void init(HardwareMap hwMap) {
         launcher = hwMap.get(DcMotorEx.class, "launcher");
@@ -35,9 +34,8 @@ public class Launcher {
         windmillServo.setPower(0);
         windmillServo.setDirection(DcMotorSimple.Direction.FORWARD);
 
-        gateServo.setDirection(Servo.Direction.FORWARD);
-        gatePosition = GATE_CLOSED;
-        gateServo.setPosition(gatePosition);
+        gateServo.setDirection(Servo.Direction.REVERSE);
+        gateServo.setPosition(GATE_OPEN);
 
     }
 }

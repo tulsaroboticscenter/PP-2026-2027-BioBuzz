@@ -95,6 +95,8 @@ public class AlwaysOn extends OpMode {
      */
     @Override
     public void start() {
+        //close gate
+        launcher.gateServo.setPosition(launcher.GATE_CLOSED);
         // turn on launcher
         launcher.launcher.setVelocity(launcher.launcher_target_velocity);
     }
@@ -108,29 +110,23 @@ public class AlwaysOn extends OpMode {
 
         //  if button A, reset IMU heading
         if (gamepad1.aWasPressed()) {
-          // pinpoint.pinPoint.resetPosAndIMU();
-           launcher.gateServo.setPosition(launcher.GATE_CLOSED);
+           pinpoint.pinPoint.resetPosAndIMU();
 
         }
 
 
         // if button X, toggle field centric
         if (gamepad1.xWasPressed()){
-     //       fieldCentric = !fieldCentric;
-            launcher.gateServo.setPosition(launcher.GATE_OPEN);
+            fieldCentric = !fieldCentric;
         }
 
         if (gamepad1.dpadUpWasPressed()) {
-//            launcher.launcher_min_velocity = launcher.launcher_min_velocity + 5;
-//            launcher.launcher_max_velocity = launcher.launcher_max_velocity + 5;
             launcher.launcher_target_velocity= launcher.launcher_target_velocity + 5;
             launcher.launcher.setVelocity(launcher.launcher_target_velocity);
             telemetry.addData("current velocity",launcher.launcher_target_velocity);
         }
 
         if (gamepad1.dpadDownWasPressed()) {
-//            launcher.launcher_min_velocity = launcher.launcher_min_velocity - 5;
-//            launcher.launcher_max_velocity = launcher.launcher_max_velocity - 5;
             launcher.launcher_target_velocity = launcher.launcher_target_velocity - 5;
             launcher.launcher.setVelocity(launcher.launcher_target_velocity);
             telemetry.addData("current velocity",launcher.launcher_target_velocity);
@@ -212,13 +208,13 @@ public class AlwaysOn extends OpMode {
          * inside the hopper.
          */
         double velocity = launcher.launcher.getVelocity();
-        launcher.gatePosition = launcher.gateServo.getPosition();
+        double gatePosition = launcher.gateServo.getPosition();
 
         if (gamepad1.right_bumper) {
 
             if (velocity >= launcher.launcher_target_velocity) {
                 // open gate
-                if (launcher.gatePosition == launcher.GATE_CLOSED) {
+                if (gatePosition == launcher.GATE_CLOSED) {
                     launcher.gateServo.setPosition(launcher.GATE_OPEN);
                 }
                 launcher.windmillServo.setPower(1);
